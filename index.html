@@ -38,19 +38,19 @@ let mp=Math.atan2(cpos[1]-e[1],cpos[0]-e[0])
 if(e[4]<0){e[4]=1;pt(eb,5,{x:e[0],y:e[1],sz:pbs.s,sp:1000},{lf:()=>rr(0.5,1),d:()=>rr(mp-0.03*3,mp+0.03*3)})}
 x.beginPath()
 x.arc(ca[0]+e[0],ca[1]+e[1],C.es-(C.lw/2),0,Math.PI*2)
-x.shadowColor="red"
-x.shadowBlur=50
 x.fillStyle="red"
 x.fill()})
 let w=0
+x.shadowBlur=50
 for(let i=0;i<eb.length;i++){
 let p=eb[i],kp=1
 p.lf-=dt
 if(p.lf>0){p.x+=Math.cos(p.d)*p.sp*dt
 p.y+=Math.sin(p.d)*p.sp*dt
-if(cc(cpos,ps,[p.x,p.y],p.sz)){x.strokeStyle="red";po(rr(0.5,1.5));pp(p);kp=0;h-=1}}else kp=0
+if(cc(cpos,ps,[p.x,p.y],p.sz)){x.strokeStyle="yellow";po(rr(0.5,1.5));pp(p);kp=0;h-=1}}else kp=0
 if(kp)eb[w++]=p;else continue
-x.fillStyle=x.shadowColor
+x.fillStyle="yellow"
+x.shadowColor="red"
 x.beginPath()
 x.arc(ca[0]+p.x,ca[1]+p.y,p.sz,0,Math.PI*2)
 x.fill()}
@@ -70,6 +70,7 @@ x.beginPath()
 x.arc(ca[0]+p.x,ca[1]+p.y,p.sz,0,Math.PI*2)
 x.fill()}
 pb.length=w
+x.shadowBlur=0
 pos.forEach((p,i)=>{x.beginPath()
 x.arc(ca[0]+p[0],ca[1]+p[1],ps-(C.lw/2),0,Math.PI*2)
 x.fillStyle=`rgba(${C.r},${C.g},${C.b},${i+1==posl?1:1/2/(posl-i)})`
