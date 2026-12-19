@@ -1,25 +1,25 @@
-<div id=m><h1>Click to shoot, press WASD to move, press 123 for upgrades.</h1><button onclick="m.remove()">Play</button></div><h2 id=s>Stage 1</h2><div id=r><div><h2>1. Upgrade attack speed</h2><p>-0.1s cooldown</p></div><div><h2>2. Upgrade bullet count</h2><p>+1 bullet count</p></div><div><h2>3. Upgrade damage</h2><p>+1 damage</p></div></div><canvas id=c></canvas><style>*{box-sizing:border-box;text-align:center;font-family:system-ui}body{margin:0;overflow:hidden}h1,h2,p{color:white;margin:0}h2{margin-bottom:16px}canvas{position:fixed;inset:0;width:100%;height:100%;background:#18181e}#m{height:100vh;width:100vw;display:flex;flex-direction:column;justify-content:center;align-items:center;position:absolute;z-index:5;background:#000}#s{position:absolute;top:0;width:100%;z-index:1}#r{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;gap:20px;z-index:1}#r>div{width:16.666vw;height:50vh;background:#050c46;border-radius:12px;padding:32px}</style><script>c=document.querySelector("#c"),x=c.getContext("2d"),d=devicePixelRatio*1.5,k={w:0,a:0,s:0,d:0},posl=3,pos=Array.from({length:posl},()=>[0,0]),cpos=pos[posl-1],v=[0,0],lt=performance.now(),en=[],bu=[],pbs={b:3,cd:1,s:20,d:0.5},ps=50,b={s:{}},h=100,ac=new AudioContext(),bf=ac.createBuffer(1,ac.sampleRate*0.1,ac.sampleRate),bd=bf.getChannelData(0),st=0,ph=0,up=document.querySelector("#r"),se=document.querySelector("#s"),ca=[]
-for(i=0;i<bd.length;i++){const t=i/ac.sampleRate;bd[i]=(Math.random()*2-1)*Math.exp(-t*60)}
+<div id=m><h1>Click to shoot, press WASD to move, press 123 for upgrades.</h1><button onclick="m.remove()">Play</button></div><h2 id=s>Stage 1</h2><div id=r><div><h2>1. Upgrade attack speed</h2><p>-0.1s cooldown</p></div><div><h2>2. Upgrade bullet count</h2><p>+1 bullet</p></div><div><h2>3. Upgrade damage</h2><p>+1 damage</p></div></div><canvas id=c></canvas><style>*{box-sizing:border-box;text-align:center;font-family:system-ui}body{margin:0;overflow:hidden}h1,h2,p{color:white;margin:0}h2{margin-bottom:16px}canvas{position:fixed;inset:0;width:100%;height:100%;background:#18181e}#m{height:100vh;width:100vw;display:flex;flex-direction:column;justify-content:center;align-items:center;position:absolute;z-index:5;background:#000}#s{position:absolute;top:0;width:100%;z-index:1}#r{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;gap:20px;z-index:1}#r>div{width:16.666vw;height:50vh;background:#050c46;border-radius:12px;padding:32px}</style><script>let c=document.querySelector("#c"),x=c.getContext("2d"),d=devicePixelRatio*1.5,k={w:0,a:0,s:0,d:0},posl=3,pos=Array.from({length:posl},()=>[0,0]),cpos=pos[posl-1],v=[0,0],lt=performance.now(),en=[],bu=[],pbs={b:3,cd:1,s:20,d:0.5},ps=50,b={s:{}},h=100,ac=new AudioContext(),bf=ac.createBuffer(1,ac.sampleRate*0.1,ac.sampleRate),bd=bf.getChannelData(0),st=0,ph=0,up=document.querySelector("#r"),se=document.querySelector("#s"),ca=[]
+for(let i=0;i<bd.length;i++){const t=i/ac.sampleRate;bd[i]=(Math.random()*2-1)*Math.exp(-t*60)}
 const Co={ac:3000,dc:3000,mv:1000,es:35,lw:3,eh:500,emv:600,r:255-203*h/100,g:152*h/100,b:219*h/100}
-C={...Co}
-ini=_=>{c.width=innerWidth*d;c.height=innerHeight*d;x.scale(d,d)},rr=(mn,mx)=>Math.random()*(mx-mn)+mn,cc=(axy,a,bxy,b)=>(axy[0]-bxy[0])**2+(axy[1]-bxy[1])**2<=(a+b)**2,pt=(t,pn,p,l,d)=>{for(i=0;i<pn;i++)bu.push({t,...p,l:rr(...l),d:rr(...d)})},pp=(p)=>{for(i=0;i<6;i++){an=(i/6)*Math.PI*2+rr(0,1)
-sx=p.x+Math.cos(an)*p.sz,sy=p.y+Math.sin(an)*p.sz,ex=p.x+Math.cos(an)*(p.sz+rr(20,50)),ey=p.y+Math.sin(an)*(p.sz+30)
+let C={...Co}
+let ini=_=>{c.width=innerWidth*d;c.height=innerHeight*d;x.scale(d,d)},rr=(mn,mx)=>Math.random()*(mx-mn)+mn,cc=(axy,a,bxy,b)=>(axy[0]-bxy[0])**2+(axy[1]-bxy[1])**2<=(a+b)**2,pt=(t,pn,p,l,d)=>{for(let i=0;i<pn;i++)bu.push({t,...p,l:rr(...l),d:rr(...d)})},pp=(p)=>{for(let i=0;i<6;i++){let an=(i/6)*Math.PI*2+rr(0,1)
+let sx=p.x+Math.cos(an)*p.sz,sy=p.y+Math.sin(an)*p.sz,ex=p.x+Math.cos(an)*(p.sz+rr(20,50)),ey=p.y+Math.sin(an)*(p.sz+30)
 x.beginPath()
 x.moveTo(ca[0]+sx,ca[1]+sy)
 x.lineTo(ca[0]+ex,ca[1]+ey)
 x.stroke()}},po=(v)=>{
-sc=ac.createBufferSource(),g=ac.createGain()
+let sc=ac.createBufferSource(),g=ac.createGain()
 sc.buffer=bf
 g.gain.value=0.8;sc.playbackRate.value=v
 sc.connect(g)
 g.connect(ac.destination)
 sc.start()
 },r=(t)=>{x.save()
-dt=Math.min((t-lt)/1000,0.033),mvt=[k.d-k.a,k.s-k.w],mag=Math.hypot(...mvt)
+let dt=Math.min((t-lt)/1000,0.033),mvt=[k.d-k.a,k.s-k.w],mag=Math.hypot(...mvt)
 lt=t
 if(mag){mvt[0]/=mag;mvt[1]/=mag;v[0]+=mvt[0]*C.ac*dt;v[1]+=mvt[1]*C.ac*dt;sp=Math.hypot(...v);if(sp>C.mv){v[0]=v[0]/sp*C.mv;v[1]=v[1]/sp*C.mv}}
-sp=Math.hypot(...v)
-if(sp){spn=Math.max(sp-C.dc*dt,0);if(!mvt[0])v[0]=v[0]/sp*spn;if(!mvt[1])v[1]=v[1]/sp*spn}
+let sp=Math.hypot(...v)
+if(sp){let spn=Math.max(sp-C.dc*dt,0);if(!mvt[0])v[0]=v[0]/sp*spn;if(!mvt[1])v[1]=v[1]/sp*spn}
 pos.push([cpos[0]+v[0]*dt,cpos[1]+v[1]*dt])
 pos.shift()
 cpos=pos[posl-1]
@@ -29,22 +29,22 @@ x.lineWidth=C.lw
 if(en.length==0)ph=0
 if(h<=0){location.reload();return}
 if(!ph){up.style.display="flex";if(k["1"])pbs.cd-=0.1,ph=1;if(k["2"])pbs.b+=1,ph=1;if(k["3"])pbs.d+=0.5,ph=1;if(ph)st+=1,se.textContent=`Stage ${st}`,up.style.display="none",en=Array.from({length:st},()=>[rr(0,innerWidth),rr(0,innerHeight),0,2,1])}
-en.forEach(e=>{if(cc(pos[posl-1],ps,e,C.es)){h-=50*dt}dx=cpos[0]-e[0],dy=cpos[1]-e[1]
-dis=Math.hypot(dx,dy)
+en.forEach(e=>{if(cc(pos[posl-1],ps,e,C.es)){h-=50*dt}let dx=cpos[0]-e[0],dy=cpos[1]-e[1]
+let dis=Math.hypot(dx,dy)
 e[2]=Math.min(C.emv,e[2]+C.ac*dt)
 if(dis)e[0]+=(dx/dis*e[2])*dt,e[1]+=(dy/dis*e[2])*dt
 e[4]-=dt
-mp=Math.atan2(cpos[1]-e[1],cpos[0]-e[0])
+let mp=Math.atan2(cpos[1]-e[1],cpos[0]-e[0])
 if(e[4]<0)e[4]=1,pt(0,5,{x:e[0],y:e[1],sz:pbs.s,sp:1000},[0.5,1],[mp-0.03*3,mp+0.03*3])
 x.beginPath()
 x.arc(ca[0]+e[0],ca[1]+e[1],C.es-(C.lw/2),0,Math.PI*2)
 x.fillStyle="red"
 x.fill()})
-w=0
+let w=0
 x.shadowBlur=50
 C={...C,r:255-203*h/100,g:152*h/100,b:219*h/100}
-for(i=0;i<bu.length;i++){
-p=bu[i],kp=1
+for(let i=0;i<bu.length;i++){
+let p=bu[i],kp=1
 p.l-=dt
 if(p.l>0){p.x+=Math.cos(p.d)*p.sp*dt
 p.y+=Math.sin(p.d)*p.sp*dt
