@@ -1,2 +1,1 @@
-amt,mindir,maxdir,x,y[size,color,speed,life]
-x,y,direction,[size,color,speed,life]
+// 0: enemy type (shooter, tank), 1: x, 2: y, 3: current velocity, 4: health, 5: cooldown, 6: damage, 7: size, 8: accel/decel, 9: max speed, 10: current cooldown
