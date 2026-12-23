@@ -1,5 +1,10 @@
 # feather
 
-something like a bullet hell game, under 8 kb. I challenged myself not to use minifiers, everything is manually minified.
+something like a bullet hell game, under 8 kb (6.7kb). everything is manually minified
 
-click to shoot, WASD to move, 123 for upgrades.
+controls:
+w/a/s/d to move
+click to shoot
+1/2/3 for upgrades
+
+upgrades are random, with a small chance of it being a special upgrade. there are two types of enemies: one shoots bullets and keeps its distance, and another is tanky and gets close to damage you.
