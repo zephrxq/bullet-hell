@@ -15,9 +15,9 @@ click to shoot
 
 upgrades are cards that are chosen randomly with the 1/2/3 keys, with a small chance of it being a special upgrade. there are two types of enemies: one is fast, shoots bullets, and keeps its distance, and another is slow, tanky, and needs to get close to damage you.
 
-## about this project
+## why i made this
 
-i originally made this project for hackclub crescent, and there was a challenge for a super small app/website. 
+i originally made this project for hackclub crescent, and there was a challenge for a super small app/website. i decided to make it since it sounded fun.
 
 ## how i made it
 
